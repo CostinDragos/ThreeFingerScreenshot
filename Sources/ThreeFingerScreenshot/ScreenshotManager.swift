@@ -215,7 +215,7 @@ extension ScreenshotManager {
     ) {
       containerView.frame = targetFrame
       imageView.frame = containerView.bounds
-    } completion: { _ in
+    } completion: { [weak containerView] _ in
       let task = DispatchWorkItem { [weak containerView] in
         guard let view = containerView else { return }
         UIView.animate(withDuration: 0.3, delay: 0, options: .curveEaseIn) {
